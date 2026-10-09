@@ -1,0 +1,109 @@
+# Official repo packages (pacman -S --needed - < packages.txt)
+# Grouped loosely by role; order does not matter.
+
+# --- Hyprland + portals ------------------------------------------------------
+hyprland
+hyprpaper
+hyprlock
+hypridle
+hyprpicker
+uwsm
+xorg-xwayland
+xdg-desktop-portal
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+polkit
+polkit-kde-agent
+
+# --- Bar / notifications / launcher -----------------------------------------
+waybar
+swaync
+fuzzel
+wofi
+libnotify
+
+# --- Terminal / shell / CLI --------------------------------------------------
+kitty
+zsh
+zoxide
+fzf
+fd
+bat
+ripgrep
+less
+jq
+curl
+bc
+python
+
+# --- Editor / VCS ------------------------------------------------------------
+neovim
+git
+stow
+tmux
+
+# --- Browsers ----------------------------------------------------------------
+qutebrowser
+chromium
+
+# --- Media -------------------------------------------------------------------
+mpv
+playerctl
+ffmpeg
+
+# --- Screenshots / clipboard -------------------------------------------------
+grim
+slurp
+wl-clipboard
+cliphist
+# (grimblast is AUR: grimblast-git)
+
+# --- Audio -------------------------------------------------------------------
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+pavucontrol
+pamixer
+
+# --- Power / bluetooth / network --------------------------------------------
+brightnessctl
+upower
+bluez
+bluez-utils
+blueman
+networkmanager
+tailscale
+
+# --- Session / locking -------------------------------------------------------
+swaylock
+wlogout
+
+# --- Files / imaging ---------------------------------------------------------
+nautilus
+gvfs
+gvfs-mtp
+imagemagick
+xdg-user-dirs
+
+# --- System info / TUI -------------------------------------------------------
+fastfetch
+btop
+yazi
+
+# --- Documents / typesetting -------------------------------------------------
+typst
+zathura
+zathura-pdf-mupdf
+
+# --- Fonts -------------------------------------------------------------------
+ttf-meslo-nerd
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols
+noto-fonts
+noto-fonts-emoji
+noto-fonts-cjk
+
+# --- Wayland Qt --------------------------------------------------------------
+qt6-wayland
+qt5-wayland

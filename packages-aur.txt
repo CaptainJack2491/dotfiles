@@ -1,0 +1,17 @@
+# AUR packages (yay/paru -S --needed - < packages-aur.txt)
+
+# Wallpaper + colour scheme (waypaper's post_command runs `wal`)
+waypaper-git
+python-pywal16
+
+# Screenshots (grimblast wrapper used by the keybinds)
+grimblast-git
+
+# waybar custom/music module
+waybar-module-music-git
+
+# Neovim: quarto support
+quarto-cli-bin-pre-release
+
+# Hyprland config LSP used by nvim
+hyprls-git
