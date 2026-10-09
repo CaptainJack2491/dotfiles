@@ -17,8 +17,21 @@ __pycache__/
 .config/qutebrowser/qsettings/
 .config/qutebrowser/bookmarks/urls
 
-# Machine-specific binaries and absolute-path symlinks
-.local/bin/zoxide
-.local/bin/poetry
-.local/bin/quarto
+# ~/.local/bin mixes hand-written scripts with installed tools and
+# machine-specific symlinks. Ignore everything, allowlist the scripts.
+.local/bin/*
+!.local/bin/current_wal
+!.local/bin/dm
+!.local/bin/m_screen
+!.local/bin/mindustry
+!.local/bin/mntserver
+!.local/bin/next_wal
+!.local/bin/notes_git
+!.local/bin/open
+!.local/bin/performance-switch
+!.local/bin/search
+!.local/bin/tms
+!.local/bin/umpv
+
+# machine-specific symlink into a personal (archived) project
 .config/hypr/scripts/main.py
