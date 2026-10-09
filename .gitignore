@@ -1,3 +1,24 @@
+# stow
 .stow-local-ignore
-lazy-lock.json
 
+# Python cruft
+__pycache__/
+*.py[cod]
+
+# Backups / logs
+*.bak
+*.log
+
+# tmux plugins are installed by TPM, not tracked
+.config/tmux/plugins/
+
+# Machine-local / generated state
+.config/qutebrowser/autoconfig.yml
+.config/qutebrowser/qsettings/
+.config/qutebrowser/bookmarks/urls
+
+# Machine-specific binaries and absolute-path symlinks
+.local/bin/zoxide
+.local/bin/poetry
+.local/bin/quarto
+.config/hypr/scripts/main.py
