@@ -69,12 +69,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name      = "ytmusic-special",
-    match     = { class = "^(YouTube Music)$" },
-    workspace = "special",
-})
-
-hl.window_rule({
     name      = "notes-ws",
     match     = { title = "^(notes)$" },
     workspace = "special",
