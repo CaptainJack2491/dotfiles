@@ -68,6 +68,14 @@ hl.window_rule({
     workspace = 2,
 })
 
+-- Chromium app-mode window for youtube.com (class is per profile, e.g.
+-- chrome-www.youtube.com__-Default); keep it on its own workspace.
+hl.window_rule({
+    name      = "youtube-ws",
+    match     = { class = "^(chrome-www\\.youtube\\.com)" },
+    workspace = 10,
+})
+
 hl.window_rule({
     name      = "notes-ws",
     match     = { title = "^(notes)$" },
