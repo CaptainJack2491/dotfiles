@@ -141,6 +141,9 @@ hl.config({
 -- Debug
 hl.config({
     debug = {
-        overlay = true, -- FPS graph (30s history) in the top-left
+        overlay = false,
+        -- Let the compositor idle when nothing changes (default). Drop to a low
+        -- render rate on static screens instead of burning GPU at 60 fps.
+        vfr = true,
     },
 })
