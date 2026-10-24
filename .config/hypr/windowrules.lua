@@ -1,10 +1,48 @@
 -- Window rules
 
+-- Don't let apps force themselves maximized (the old hyprlang default).
+hl.window_rule({
+    name           = "suppress-maximize",
+    match          = { class = ".*" },
+    suppress_event = "maximize",
+})
+
+-- XWayland windows that don't set a class/title yet; stops drag weirdness.
+hl.window_rule({
+    name  = "fix-xwayland-drags",
+    match = {
+        class      = "^$",
+        title      = "^$",
+        xwayland   = true,
+        float      = true,
+        fullscreen = false,
+        pin        = false,
+    },
+    no_focus = true,
+})
+
 -- Basic floating dialogs (title based)
 hl.window_rule({
     name   = "float-dialogs",
-    match  = { title = "^(file_progress|confirm|dialog|download|notification|error|splash|btop|confirmreset|Lxappearance|wofi|zenity|viewnior|Open File|branchdialog|Picture-in-Picture)$" },
+    match  = { title = "^(file_progress|confirm|dialog|download|notification|error|splash|btop|confirmreset|Lxappearance|wofi|zenity|viewnior|Open File|branchdialog)$" },
     float  = true,
+})
+
+-- GTK/Chromium file pickers (portal based, not Nautilus itself)
+hl.window_rule({
+    name   = "float-file-pickers",
+    match  = { class = "^(xdg-desktop-portal-gtk|xdg-desktop-portal-gnome)$" },
+    float  = true,
+    center = true,
+    size   = "900 600",
+})
+
+-- Picture-in-Picture: float and keep the video's aspect ratio
+hl.window_rule({
+    name              = "pip-aspect",
+    match             = { title = "^(Picture-in-Picture)$" },
+    float             = true,
+    keep_aspect_ratio = true,
 })
 
 -- Floating apps (class based)
@@ -40,24 +78,17 @@ hl.window_rule({
     opacity = 0.8,
 })
 
--- Logout behavior
-hl.window_rule({
-    name       = "logout-behavior",
-    match      = { title = "^(wlogout)$" },
-    float      = true,
-    fullscreen = true,
-})
-
 -- Idle inhibitors
 hl.window_rule({
     name         = "media-idle-inhibit",
     match        = { class = "^(mpv)$" },
-    idle_inhibit = "focus",
+    idle_inhibit = "fullscreen",
 })
 
+-- Fullscreen video in a browser should also keep the screen awake
 hl.window_rule({
     name         = "browser-idle-inhibit",
-    match        = { class = "^(Vivaldi-stable|vivaldi)$" },
+    match        = { class = "^(chromium|qutebrowser|chrome-.*)$" },
     idle_inhibit = "fullscreen",
 })
 
