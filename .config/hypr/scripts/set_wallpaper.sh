@@ -1,30 +1,31 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Set the wallpaper through hyprpaper's IPC.
+#
+# hyprpaper 0.8 dropped preload/unload/listloaded — only `wallpaper` and
+# `listactive` remain. Nothing here writes to a tracked config file.
 
-# Check if a file argument was provided
-if [ -z "$1" ]; then
-    echo "Error: Please provide a wallpaper file as an argument."
+set -euo pipefail
+
+if [ $# -lt 1 ]; then
+    echo "usage: $(basename "$0") /path/to/wallpaper" >&2
     exit 1
 fi
 
-# Check if the file exists
 if [ ! -f "$1" ]; then
-    echo "Error: File not found: $1"
+    echo "not a file: $1" >&2
     exit 1
 fi
 
-# Path to your hyprpaper configuration file
-hyprpaper_config_file="$HOME/.config/hypr/hyprpaper.conf"
+wallpaper=$(realpath "$1")
 
-# Update the config file with the new wallpaper path 
-sed -i -e "s|^preload = .*$|preload = $1|" \
-       -e "s|^wallpaper = .*$|wallpaper = ,$1|" \
-       "$hyprpaper_config_file"
+if ! hyprctl hyprpaper listactive >/dev/null 2>&1; then
+    if ! systemctl --user start hyprpaper >/dev/null 2>&1; then
+        hyprpaper >/dev/null 2>&1 &
+    fi
+    for _ in $(seq 30); do
+        hyprctl hyprpaper listactive >/dev/null 2>&1 && break
+        sleep 0.1
+    done
+fi
 
-# Reload hyprpaper
-killall -e hyprpaper & 
-sleep 1; 
-hyprpaper &
-
-# Let the user know it's done
-echo "Wallpaper settings in hyprpaper.conf updated successfully."
-
+hyprctl hyprpaper wallpaper ",$wallpaper,fill" >/dev/null

@@ -85,3 +85,16 @@ hl.window_rule({
     match     = { title = "^(hermes-agent)$" },
     workspace = "special:hermes",
 })
+
+-- Layer rules: same treatment as windows (no blur — dark theme + GPU cost)
+hl.layer_rule({
+    name       = "fuzzel-launcher",
+    match      = { namespace = "^(fuzzel)$" },
+    dim_around = true,
+})
+
+hl.layer_rule({
+    name            = "swaync-private",
+    match           = { namespace = "^(swaync.*)$" },
+    no_screen_share = true,
+})

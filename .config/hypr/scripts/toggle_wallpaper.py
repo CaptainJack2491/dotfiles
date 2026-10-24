@@ -16,9 +16,8 @@ def get_next_wallpaper(current_wallpaper:str, files:list[str]) -> str:
     
 def change_wallpaper(wallpaper_path:str) -> None:
     print("changing wallpaper")
-    subprocess.run(["hyprctl", "hyprpaper", "unload", "all"])
-    subprocess.run(["hyprctl", "hyprpaper", "preload", wallpaper_path])
-    subprocess.run(["hyprctl", "hyprpaper", "wallpaper", ",", wallpaper_path])
+    # hyprpaper 0.8: only `wallpaper` and `listactive` IPC requests remain.
+    subprocess.run(["hyprctl", "hyprpaper", "wallpaper", f",{wallpaper_path},fill"])
 
 
 def generate_colorscheme(wallpaper) -> None:

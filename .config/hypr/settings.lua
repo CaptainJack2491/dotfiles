@@ -4,15 +4,21 @@ hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("QT_SCALE_FACTOR_ROUNDING_POLICY", "PassThrough")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 
+-- Cursor: the compositor uses the hyprcursor theme in logical pixels (24, same
+-- as before), while XWayland apps get the physical size (24 x 1.6) so their
+-- cursors match under xwayland:force_zero_scaling.
+hl.env("HYPRCURSOR_THEME", "Adwaita-hypr")
+hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "Adwaita")
+hl.env("XCURSOR_SIZE", "38")
+
 -- Autostart (exec-once)
 hl.on("hyprland.start", function()
-    hl.exec_cmd("wl-clipboard-history -t")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
     hl.exec_cmd("waypaper --restore")
     hl.exec_cmd("nice -n 19 waybar")
-    hl.exec_cmd("qutebrowser --no-window")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("swaync")
 end)
@@ -61,28 +67,31 @@ hl.gesture({
 -- General
 hl.config({
     general = {
-        gaps_in        = 5,
-        gaps_out       = 10,
-        border_size    = 0,
-        layout         = "scrolling",
+        gaps_in          = 5,
+        gaps_out         = 10,
+        border_size      = 2,
+        layout           = "dwindle",
+        resize_on_border = false,
+        snap = {
+            enabled = true,
+        },
+        col = {
+            active_border   = "rgba(ffffffdd)",
+            inactive_border = "rgba(ffffff1f)",
+        },
     },
 })
 
 -- Decoration
 hl.config({
     decoration = {
-        rounding       = 3,
-        active_opacity = 0.99,
-        inactive_opacity = 0.95,
+        rounding         = 3,
+        active_opacity   = 1.0,   -- fully opaque: no per-frame alpha pass while gaming
+        inactive_opacity = 0.9,
+        dim_inactive     = true,
+        dim_strength     = 0.05,
         shadow = {
             enabled = false,
-        },
-        blur = {
-            enabled          = false,
-            size             = 6,
-            passes           = 2,
-            new_optimizations = true,
-            xray             = false,
         },
     },
 })
@@ -101,6 +110,11 @@ hl.animation({ leaf = "border",        enabled = true,  speed = 8,     bezier = 
 hl.animation({ leaf = "fade",          enabled = true,  speed = 8,     bezier = "soft" })
 hl.animation({ leaf = "fadeDim",       enabled = true,  speed = 8,     bezier = "soft" })
 hl.animation({ leaf = "workspaces",    enabled = true,  speed = 6,     bezier = "smoothOut", style = "slide" })
+hl.animation({ leaf = "layers",        enabled = true,  speed = 5,     bezier = "smoothIn",  style = "fade" })
+hl.animation({ leaf = "layersIn",      enabled = true,  speed = 5,     bezier = "smoothOut", style = "fade" })
+hl.animation({ leaf = "layersOut",     enabled = true,  speed = 4,     bezier = "smoothIn",  style = "fade" })
+hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 5,     bezier = "smoothIn" })
+hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 4,     bezier = "smoothIn" })
 hl.animation({ leaf = "global",        enabled = true,  speed = 0.85,  bezier = "default" })
 hl.config({
     animations = {
@@ -108,26 +122,25 @@ hl.config({
     },
 })
 
--- Dwindle (preserved for compat with some dispatchers)
+-- Dwindle layout
 hl.config({
     dwindle = {
         preserve_split = true,
     },
 })
 
--- Scrolling layout
+-- XWayland: render at native resolution instead of letting the 1.6x
+-- fractional monitor scale blur/upscale X11 windows (e.g. Steam).
+-- Apps then handle HiDPI with their own scaling.
 hl.config({
-    scrolling = {
-        column_width            = 0.75,
-        fullscreen_on_one_column = true,
-        focus_fit_method        = 0,
-        direction               = "left",
+    xwayland = {
+        force_zero_scaling = true,
     },
 })
 
 -- Debug
 hl.config({
     debug = {
-        overlay = false,
+        overlay = true, -- FPS graph (30s history) in the top-left
     },
 })
