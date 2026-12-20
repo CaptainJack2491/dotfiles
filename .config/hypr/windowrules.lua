@@ -106,12 +106,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name      = "notes-ws",
-    match     = { title = "^(notes)$" },
-    workspace = "special",
-})
-
-hl.window_rule({
     name      = "hermes-ws",
     match     = { title = "^(hermes-agent)$" },
     workspace = "special:hermes",

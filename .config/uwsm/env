@@ -23,5 +23,5 @@ export XCURSOR_SIZE=38
 
 # GTK dark theme consistency
 export GTK_THEME=adw-gtk3-dark
-export TERMINAL=ghostty
+export TERMINAL=kitty
 export EDITOR=nvim

@@ -39,8 +39,7 @@ GNOME (`gdm`, `gnome-shell`, `mutter`, `nautilus`, `localsearch`, `geoclue`) has
     - Active plugins: `davemhammer/tailscale` (`:status`), `icefish/phone-connect` (`:bar`). (`weinguyen/opencode-companion` is disabled because it hardcodes port `4096`.)
 - **Login Greeter**: `greetd` + `noctalia-greeter` (`/etc/greetd/config.toml` pins `--session "Hyprland (uwsm-managed)" --user jayrup`; declarative styling in `/var/lib/noctalia-greeter/greeter.toml`; passwordless appearance sync enabled for `jayrup`).
 - **File Managers**: `cosmic-files` (`SUPER+E`, native Rust Wayland GUI) + `yazi` (`SUPER+Y`, TUI).
-- **Terminals**: `ghostty` (`SUPER+Return`, default) + `kitty` (`SUPER+SHIFT+Return`).
-  - **Ghostty 1.4 gotcha**: Keep `background-opacity = 1.0` — fractional opacity on Ghostty 1.4 GTK4 + Intel Mesa EGL renders the entire surface transparent. Use `scrollback-limit-bytes = 10000000` (not deprecated `scrollback-limit`). Cold GTK4+EGL start takes ~2.3s; `app-com.mitchellh.ghostty.service` (`--gtk-single-instance=true --initial-window=false`, `quit-after-last-window-closed = false`) + `ghostty +new-window` cuts launch ~10× (trades ~265 MB idle RAM vs Kitty's ~12 MB / 317 ms cold start).
+- **Terminal**: `kitty` (`SUPER+Return`, sole terminal — ~12 MB RAM, ~317 ms cold start, zero idle daemon). Do **not** switch back to Ghostty (1.4 GTK4+EGL needed a ~265 MB idle daemon to avoid ~2.35s cold starts and bugged fractional opacity on Intel Mesa).
 - **Shell**: Lean native Zsh (~36 ms startup, no Oh My Zsh) with 24h cached `compinit -C`, `starship`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `eza`, `bat`, `git-delta`, `fzf`, `zoxide`. Session Wayland/Qt/VA-API/cursor env vars live in `~/.config/uwsm/env`.
 
 ## 3. Dotfiles & Testing Workflow

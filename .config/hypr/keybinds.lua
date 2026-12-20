@@ -1,21 +1,19 @@
--- Keybinds — Unified Noctalia Shell + Ghostty + Cosmic Files + Yazi
+-- Keybinds — Unified Noctalia Shell + Kitty + Cosmic Files + Yazi
 
 -- Launcher / core apps
-hl.bind("SUPER + Return",         hl.dsp.exec_cmd("ghostty +new-window"),                                { description = "Open Ghostty terminal (instant via daemon)" })
-hl.bind("SUPER + SHIFT + Return", hl.dsp.exec_cmd("kitty"),                                              { description = "Open Kitty terminal" })
+hl.bind("SUPER + Return",         hl.dsp.exec_cmd("kitty"),                                              { description = "Open Kitty terminal" })
 hl.bind("SUPER + D",              hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"),                 { description = "Open Noctalia launcher" })
 hl.bind("SUPER + A",              hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"),           { description = "Open Control Center" })
 hl.bind("SUPER + E",              hl.dsp.exec_cmd("cosmic-files"),                                       { description = "Open COSMIC Files" })
 hl.bind("SUPER + SHIFT + D",      hl.dsp.exec_cmd("cosmic-files ~/uni/dis/docs/final/"),                 { description = "Open documents folder" })
-hl.bind("SUPER + Y",              hl.dsp.exec_cmd("ghostty -e yazi"),                                    { description = "Open Yazi TUI file manager" })
-hl.bind("SUPER + T",              hl.dsp.exec_cmd("ghostty -e tms"),                                     { description = "Open tmux session manager" })
+hl.bind("SUPER + Y",              hl.dsp.exec_cmd("kitty yazi"),                                         { description = "Open Yazi TUI file manager" })
+hl.bind("SUPER + T",              hl.dsp.exec_cmd("kitty tms"),                                          { description = "Open tmux session manager" })
 hl.bind("SUPER + O",              hl.dsp.exec_cmd("qutebrowser"),                                        { description = "Open qutebrowser" })
 hl.bind("SUPER + SHIFT + Y", function()
     hl.dispatch(hl.dsp.focus({ workspace = 10 }))
     hl.exec_cmd("chromium --app=https://www.youtube.com")
 end, { description = "Open YouTube on workspace 10" })
 hl.bind("SUPER + SHIFT + W",      hl.dsp.exec_cmd("chromium --app=https://web.whatsapp.com"),            { description = "Open WhatsApp" })
-hl.bind("SUPER + SHIFT + N",      hl.dsp.exec_cmd("~/.config/hypr/scripts/notes_special.sh"),            { description = "Open notes scratchpad" })
 
 -- Noctalia Shell & system utilities
 hl.bind("SUPER + W",              hl.dsp.exec_cmd("noctalia msg bar-toggle"),                            { description = "Toggle top bar" })
