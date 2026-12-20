@@ -19,6 +19,7 @@ hl.bind("SUPER + SHIFT + N",      hl.dsp.exec_cmd("~/.config/hypr/scripts/notes_
 
 -- Noctalia Shell & system utilities
 hl.bind("SUPER + W",              hl.dsp.exec_cmd("noctalia msg bar-toggle"),                            { description = "Toggle top bar" })
+hl.bind("SUPER + SHIFT + E",      hl.dsp.exec_cmd("noctalia msg desktop-widgets-toggle-edit"),           { description = "Edit desktop widgets visually" })
 hl.bind("SUPER + C",              hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"),                { description = "Wallpaper & theme picker" })
 hl.bind("SUPER + V",              hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"),                { description = "Clipboard history" })
 hl.bind("SUPER + Escape",         hl.dsp.exec_cmd("noctalia msg session lock"),                          { description = "Lock screen" })

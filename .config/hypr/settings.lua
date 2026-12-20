@@ -63,37 +63,41 @@ hl.gesture({
     scale     = 1.5,
 })
 
--- General (Event Horizon OLED accents: Nebula Cyan -> Cosmic Violet)
+-- General (OLED minimal: razor-thin 1px frosted hairline borders, clean spacing)
 hl.config({
     general = {
-        gaps_in          = 6,
+        gaps_in          = 5,
         gaps_out         = 10,
-        border_size      = 2,
+        border_size      = 1,
         layout           = "dwindle",
-        resize_on_border = false,
+        resize_on_border = true,
         snap = {
             enabled = true,
         },
         col = {
-            active_border   = "rgba(7dcfffdd)",
-            inactive_border = "rgba(23304a66)",
+            active_border   = "rgba(ffffff2c)",
+            inactive_border = "rgba(ffffff0a)",
         },
     },
 })
 
--- Decoration (OLED battery-optimized: explicit blur=false, shadow=false, crisp 10px radius)
+-- Decoration (OLED battery-friendly: zero blur, soft smoky drop-shadow for floating depth)
 hl.config({
     decoration = {
-        rounding         = 10,
+        rounding         = 8,
         active_opacity   = 1.0,
-        inactive_opacity = 0.94,
+        inactive_opacity = 0.96,
         dim_inactive     = true,
-        dim_strength     = 0.04,
+        dim_strength     = 0.03,
         blur = {
             enabled = false,
         },
         shadow = {
-            enabled = false,
+            enabled        = true,
+            range          = 18,
+            render_power   = 3,
+            color          = "rgba(00000099)",
+            color_inactive = "rgba(00000044)",
         },
     },
 })
