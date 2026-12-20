@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# phone-cmd — Safe dispatcher for KDE Connect "Run Commands" from Find X9 Ultra.
+# Auto-discovers Hyprland / Wayland session env so commands work reliably headless or locked.
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+if [[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" && -d "$XDG_RUNTIME_DIR/hypr" ]]; then
+  HYPRLAND_INSTANCE_SIGNATURE="$(ls -1 "$XDG_RUNTIME_DIR/hypr" 2>/dev/null | head -n1 || true)"
+  export HYPRLAND_INSTANCE_SIGNATURE
+fi
+if [[ -z "${WAYLAND_DISPLAY:-}" ]]; then
+  WAYLAND_DISPLAY="$(ls -1 "$XDG_RUNTIME_DIR" 2>/dev/null | grep -E '^wayland-[0-9]+$' | head -n1 || true)"
+  export WAYLAND_DISPLAY
+fi
+
+ping_phone() {
+  local msg="$1"
+  phone ping "$msg" >/dev/null 2>&1 || true
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  stream-toggle)
+    remote-stream toggle --notify-phone
+    ;;
+
+  agent-status)
+    out="$(agent-status --short 2>/dev/null || echo 'status error')"
+    bat="$(cat /sys/class/power_supply/BAT0/capacity 2>/dev/null || echo '?')"
+    stream="off"
+    systemctl --user is-active --quiet apollo.service && stream="ON"
+    ping_phone "archbook: ${out} · Bat ${bat}% · Stream ${stream}"
+    ;;
+
+  screenshot)
+    tmp="/tmp/archbook-screen-$(date +%H%M%S).png"
+    hyprctl eval 'hl.dispatch(hl.dsp.dpms("on"))' >/dev/null 2>&1 || true
+    sleep 0.2
+    if grim -o eDP-1 "$tmp" 2>/dev/null || grim "$tmp" 2>/dev/null; then
+      phone send "$tmp" >/dev/null 2>&1 || true
+      (sleep 15 && rm -f "$tmp") &
+    else
+      ping_phone "Screenshot failed (session may be locked)"
+    fi
+    ;;
+
+  caffeine)
+    noctalia msg caffeine-toggle >/dev/null 2>&1 || true
+    ping_phone "archbook: Caffeine toggled"
+    ;;
+
+  power-cycle)
+    noctalia msg power-cycle >/dev/null 2>&1 || true
+    sleep 0.4
+    prof="$(cat /sys/firmware/acpi/platform_profile 2>/dev/null || echo '?')"
+    watts="$(awk '{printf "%.1f", $1/1000000}' /sys/class/power_supply/BAT0/power_now 2>/dev/null || echo '?')"
+    ping_phone "archbook: Power → ${prof} (${watts}W)"
+    ;;
+
+  display-toggle)
+    dpms="$(hyprctl monitors -j 2>/dev/null | jq -r '.[] | select(.name=="eDP-1") | .dpmsStatus' | head -n1 || echo 'true')"
+    if [[ "$dpms" == "true" ]]; then
+      hyprctl eval 'hl.dispatch(hl.dsp.dpms("off"))' >/dev/null 2>&1 || true
+      ping_phone "archbook: OLED display OFF"
+    else
+      hyprctl eval 'hl.dispatch(hl.dsp.dpms("on"))' >/dev/null 2>&1 || true
+      brightnessctl -d intel_backlight set 35% >/dev/null 2>&1 || true
+      ping_phone "archbook: OLED display ON"
+    fi
+    ;;
+
+  lock)
+    loginctl lock-session
+    ;;
+
+  suspend)
+    loginctl lock-session || true
+    sleep 0.5
+    systemctl suspend
+    ;;
+
+  restart-agents)
+    systemctl --user restart t3code.service hermes-gateway.service opencode-server.service || true
+    sleep 1.0
+    out="$(agent-status --short 2>/dev/null || echo 'restarted')"
+    ping_phone "archbook agents restarted: ${out}"
+    ;;
+
+  *)
+    echo "Usage: phone-cmd {stream-toggle|agent-status|screenshot|caffeine|power-cycle|display-toggle|lock|suspend|restart-agents}" >&2
+    exit 1
+    ;;
+esac

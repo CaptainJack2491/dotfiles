@@ -145,13 +145,15 @@ hl.config({
     },
 })
 
--- Misc polish & battery
+-- Misc polish, battery & reliable DPMS wake
 hl.config({
     misc = {
         disable_hyprland_logo    = true,
         force_default_wallpaper  = 0,
         vrr                      = 0,
         focus_on_activate        = true,
+        key_press_enables_dpms   = true,
+        mouse_move_enables_dpms  = true,
     },
 })
 

@@ -23,6 +23,7 @@ hl.bind("SUPER + V",              hl.dsp.exec_cmd("noctalia msg panel-toggle cli
 hl.bind("SUPER + Escape",         hl.dsp.exec_cmd("noctalia msg session lock"),                          { description = "Lock screen" })
 hl.bind("SUPER + SHIFT + X",      hl.dsp.exec_cmd("noctalia msg color-pick"),                            { description = "Pick colour from screen" })
 hl.bind("SUPER + SHIFT + I",      hl.dsp.exec_cmd("noctalia msg caffeine-toggle"),                       { description = "Toggle caffeine (block idle)" })
+hl.bind("SUPER + SHIFT + M",      hl.dsp.exec_cmd("remote-stream toggle"),                               { description = "Toggle Apollo / Moonlight remote stream" })
 hl.bind("SUPER + B",              hl.dsp.exec_cmd("~/.config/hypr/scripts/brightness.sh"),               { description = "Set brightness (exact %)" })
 hl.bind("SUPER + R",              hl.dsp.exec_cmd("~/.config/hypr/scripts/tailscale_ip.sh"),             { description = "Copy Tailscale peer IP" })
 hl.bind("SUPER + N",              hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/main.py > $HOME/.config/eyeQ/logs.log 2>&1"), { description = "Start eyeQ" })

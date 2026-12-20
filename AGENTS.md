@@ -25,6 +25,7 @@ GNOME (`gdm`, `gnome-shell`, `mutter`, `nautilus`, `localsearch`, `geoclue`) has
     - Use `hyprctl eval 'hl.dispatch(...)'`, NOT legacy `hyprctl dispatch ...` strings.
     - `general.col.active_border` takes a single color string (not old hyprlang gradient strings).
     - `render.cm_auto_hdr = 0` is mandatory to prevent the Intel OLED Chromium fullscreen black-frame bug.
+    - **DPMS / sleep wake gotcha**: Never call `noctalia msg dpms-off`/`dpms-on` in `hypridle.conf` (Noctalia's DPMS IPC can time out and leave `eDP-1` black). Always call `hyprctl eval 'hl.dispatch(hl.dsp.dpms("off"|"on"))'` directly AND keep `misc.key_press_enables_dpms = true` + `misc.mouse_move_enables_dpms = true` in `settings.lua`.
     - Keep regular windows `1.0` opaque (`active_opacity = 1.0`, `inactive_opacity = 1.0`) so Hyprland `blur` costs **0% GPU** during normal use and only runs on translucent Noctalia layers.
 - **Unified Shell**: **Noctalia v5** (native C++/OpenGL ES) replaces Waybar, SwayNC, Fuzzel, Hyprpaper, Waypaper, Hyprlock, Blueman, and Polkit-KDE.
   - Started via `~/.config/systemd/user/noctalia.service` (`WantedBy=graphical-session.target`) **and** guaranteed via `hl.exec_cmd("systemctl --user start noctalia.service")` in `settings.lua`.
@@ -49,6 +50,8 @@ GNOME (`gdm`, `gnome-shell`, `mutter`, `nautilus`, `localsearch`, `geoclue`) has
 - **Custom CLI helpers**:
   - `agent-status [--json|--short]`: zero-polling snapshot of T3/Hermes/OpenCode, Tailscale, KDE Connect phone, and power draw.
   - `phone {status|refresh|ping|ring|send|url|clip}`: KDE Connect CLI wrapper.
+  - `phone-cmd {stream-toggle|agent-status|screenshot|caffeine|power-cycle|display-toggle|lock|suspend|restart-agents}`: dispatcher for KDE Connect Run Commands on `Find X9 Ultra`.
+  - `remote-stream {toggle|on|off|status}`: on-demand Apollo (Moonlight/Artemis) streaming toggle using Meteor Lake Intel VA-API (`h264_vaapi`/`hevc_vaapi`/`av1_vaapi`); `apollo.service` stays `disabled` at boot (`SUPER+SHIFT+M` or KDE Connect).
   - `sudo performance-switch {saver|balanced|performance|auto|status}`: TLP 1.11 CLI switcher.
 - **Visual testing**: Use `hypruse` (`hypruse desktop`, `hypruse hypr workspace N`, `hypruse keyboard ...`) + `grim` to visually verify Hyprland/Noctalia/Ghostty changes live instead of guessing.
 - **Rollback**: Pre-optimization Btrfs snapshots exist (`snapper -c root` #2775 and `snapper -c home` #2974, plus `/root/pre-optimize-backup-2026-12-20/`).

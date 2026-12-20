@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# remote-stream — On-demand Apollo (Moonlight/Artemis) streaming toggle for archbook.
+# Zero idle overhead: apollo.service stays disabled at boot and runs only when toggled on.
+# Usage: remote-stream [toggle|on|off|status] [--notify-phone]
+set -euo pipefail
+
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+if [[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" && -d "$XDG_RUNTIME_DIR/hypr" ]]; then
+  HYPRLAND_INSTANCE_SIGNATURE="$(ls -1 "$XDG_RUNTIME_DIR/hypr" 2>/dev/null | head -n1 || true)"
+  export HYPRLAND_INSTANCE_SIGNATURE
+fi
+if [[ -z "${WAYLAND_DISPLAY:-}" ]]; then
+  WAYLAND_DISPLAY="$(ls -1 "$XDG_RUNTIME_DIR" 2>/dev/null | grep -E '^wayland-[0-9]+$' | head -n1 || true)"
+  export WAYLAND_DISPLAY
+fi
+
+ACTION="toggle"
+NOTIFY_PHONE=false
+for arg in "$@"; do
+  case "$arg" in
+    toggle|on|off|status) ACTION="$arg" ;;
+    --notify-phone) NOTIFY_PHONE=true ;;
+  esac
+done
+
+ts_ip() { tailscale ip -4 2>/dev/null | head -n1 || true; }
+lan_ip() { ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}' | head -n1 || true; }
+
+notify_all() {
+  local title="$1" body="$2"
+  command -v notify-send >/dev/null 2>&1 && notify-send -a "Apollo" "$title" "$body" 2>/dev/null || true
+  if $NOTIFY_PHONE && command -v phone >/dev/null 2>&1; then
+    phone ping "$title: $body" >/dev/null 2>&1 || true
+  fi
+}
+
+is_running() {
+  systemctl --user is-active --quiet apollo.service
+}
+
+start_stream() {
+  # Ensure OLED/compositor output is awake so KMS capture binds cleanly
+  hyprctl eval 'hl.dispatch(hl.dsp.dpms("on"))' >/dev/null 2>&1 || true
+  systemctl --user start apollo.service
+  local ts lan info
+  ts="$(ts_ip)"
+  lan="$(lan_ip)"
+  info="LAN: ${lan:-n/a} | Tailscale: ${ts:-off} | UI: https://${lan:-localhost}:47990"
+  echo "Apollo ON — $info"
+  notify_all "Remote Stream ON" "$info"
+}
+
+stop_stream() {
+  systemctl --user stop apollo.service
+  # Make sure physical display is awake when tearing down streaming
+  hyprctl eval 'hl.dispatch(hl.dsp.dpms("on"))' >/dev/null 2>&1 || true
+  echo "Apollo OFF"
+  notify_all "Remote Stream OFF" "Apollo stopped (0% idle overhead)"
+}
+
+case "$ACTION" in
+  on)
+    if is_running; then
+      echo "Apollo already ON (Tailscale: $(ts_ip))"
+    else
+      start_stream
+    fi
+    ;;
+  off)
+    if is_running; then
+      stop_stream
+    else
+      echo "Apollo already OFF"
+    fi
+    ;;
+  toggle)
+    if is_running; then
+      stop_stream
+    else
+      start_stream
+    fi
+    ;;
+  status)
+    if is_running; then
+      echo "active (LAN: $(lan_ip) | Tailscale: $(ts_ip))"
+    else
+      echo "inactive"
+    fi
+    ;;
+esac
