@@ -29,6 +29,18 @@ categories = true
 compact = false
 default_view = "recent"
 
+[keybinds]
+up = ["Up", "k", "Ctrl+k"]
+down = ["Down", "j", "Ctrl+j"]
+left = ["Left", "h", "Ctrl+h"]
+right = ["Right", "l", "Ctrl+l"]
+tab_next = ["Tab", "Ctrl+n"]
+tab_previous = ["Shift+ISO_Left_Tab", "Ctrl+p"]
+category_next = ["Ctrl+Tab"]
+category_previous = ["Ctrl+Shift+ISO_Left_Tab"]
+cancel = ["Escape"]
+validate = ["Return", "KP_Enter", "space"]
+
 [theme]
 mode = "dark"
 shell_mode = "dark"
