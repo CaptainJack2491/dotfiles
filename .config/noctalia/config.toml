@@ -151,7 +151,7 @@ border = "outline_variant"
 padding = 8.0
 opacity = 0.86
 
-# --- Desktop Widgets (Frameless editorial HUD on empty workspaces; SUPER+SHIFT+E to edit) ---
+# --- Desktop Widgets (Unified frosted glass HUD; SUPER+SHIFT+E to edit visually) ---
 [desktop_widgets]
 enabled = true
 schema_version = 2
@@ -165,46 +165,49 @@ visible = false
 [desktop_widgets.widget."clock@eDP-1"]
 type = "clock"
 output = "eDP-1"
-cx = 900.0
-cy = 185.0
-box_width = 420.0
-box_height = 160.0
+cx = 1580.0
+cy = 158.0
+box_width = 360.0
+box_height = 145.0
 placement_width = 1800.0
 placement_height = 1125.0
 rotation = 0.0
 
 [desktop_widgets.widget."clock@eDP-1".settings]
-background_opacity = 0.0
+background_color = "surface_container"
+background_opacity = 0.45
 background_radius = 16.0
 
 [desktop_widgets.widget."weather@eDP-1"]
 type = "weather"
 output = "eDP-1"
-cx = 900.0
-cy = 325.0
-box_width = 300.0
-box_height = 100.0
+cx = 1670.0
+cy = 292.0
+box_width = 180.0
+box_height = 96.0
 placement_width = 1800.0
 placement_height = 1125.0
 rotation = 0.0
 
 [desktop_widgets.widget."weather@eDP-1".settings]
-background_opacity = 0.38
+background_color = "surface_container"
+background_opacity = 0.45
 background_radius = 16.0
 
 [desktop_widgets.widget."media@eDP-1"]
 type = "media_player"
 output = "eDP-1"
-cx = 220.0
-cy = 995.0
+cx = 210.0
+cy = 1020.0
 box_width = 340.0
-box_height = 118.0
+box_height = 112.0
 placement_width = 1800.0
 placement_height = 1125.0
 rotation = 0.0
 
 [desktop_widgets.widget."media@eDP-1".settings]
-background_opacity = 0.50
+background_color = "surface_container"
+background_opacity = 0.45
 background_radius = 16.0
 
 [dock]

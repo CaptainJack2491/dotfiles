@@ -49,7 +49,7 @@ done
 # Repo-root files that must never be linked into $HOME.
 is_meta() {
   case "$1" in
-    .gitignore | .stow-local-ignore | README.md | install.sh | bootstrap.sh | packages.txt | packages-aur.txt)
+    .gitignore | .stow-local-ignore | README.md | AGENTS.md | CLAUDE.md | install.sh | bootstrap.sh | packages.txt | packages-aur.txt)
       return 0
       ;;
   esac

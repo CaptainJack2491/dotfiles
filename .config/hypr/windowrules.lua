@@ -127,7 +127,7 @@ hl.layer_rule({
 
 hl.layer_rule({
     name         = "noctalia-bar-osd-blur",
-    match        = { namespace = "^(noctalia-bar-.*|noctalia-osd|noctalia-notifications.*)$" },
+    match        = { namespace = "^(noctalia-bar-.*|noctalia-osd|noctalia-notifications.*|noctalia-desktop-widget-.*)$" },
     blur         = true,
     ignore_alpha = 0.15,
 })
