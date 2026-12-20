@@ -53,7 +53,8 @@ terminal_colors = "standard"
 [theme.templates]
 enable_builtin_templates = true
 enable_community_templates = true
-builtin_ids = ["gtk", "qt"]
+builtin_ids = ["gtk3", "gtk4", "qt", "kcolorscheme"]
+community_ids = ["cosmic", "papirus-icons"]
 
 [wallpaper]
 enabled = true

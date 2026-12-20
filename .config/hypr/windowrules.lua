@@ -37,10 +37,17 @@ hl.window_rule({
     size   = "900 600",
 })
 
--- File managers (COSMIC Files + Yazi): float centered
+-- File managers: float centered (COSMIC Files keeps native size to avoid iced resize gutter)
 hl.window_rule({
-    name   = "float-file-managers",
-    match  = { class = "^(com\\.system76\\.CosmicFiles|yazi-float)$" },
+    name   = "float-cosmic-files",
+    match  = { class = "^(com\\.system76\\.CosmicFiles)$" },
+    float  = true,
+    center = true,
+})
+
+hl.window_rule({
+    name   = "float-yazi",
+    match  = { class = "^(yazi-float)$" },
     float  = true,
     size   = "(monitor_w*0.68) (monitor_h*0.72)",
     center = true,

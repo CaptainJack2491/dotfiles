@@ -17,6 +17,8 @@ __pycache__/
 .config/qutebrowser/autoconfig.yml
 .config/qutebrowser/qsettings/
 .config/qutebrowser/bookmarks/urls
+.config/gtk-3.0/noctalia*.css
+.config/gtk-4.0/noctalia*.css
 
 # machine-specific symlink into a personal (archived) project
 .config/hypr/scripts/main.py
