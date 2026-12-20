@@ -1,0 +1,174 @@
+# ~/.config/noctalia/config.toml — Event Horizon OLED Deep-Space Shell
+
+[shell]
+setup_wizard_enabled = false
+polkit_agent = true
+clipboard_enabled = true
+clipboard_history_max_entries = 100
+clipboard_keep_from_closed_apps = true
+corner_radius_scale = 0.9
+button_borders = true
+card_borders = true
+popup_borders = true
+popup_shadows = false
+time_format = "{:%H:%M}"
+date_format = "%a, %d %b"
+telemetry_enabled = false
+launch_apps_as_systemd_services = true
+
+[shell.animation]
+enabled = true
+speed = 1.25
+
+[shell.greeter_sync]
+auto_sync = true
+
+[shell.launcher]
+app_grid = false
+categories = true
+compact = false
+default_view = "recent"
+
+[theme]
+mode = "dark"
+shell_mode = "dark"
+pure_black_dark = true
+source = "wallpaper"
+wallpaper_scheme = "m3-vibrant"
+sync_color_scheme = true
+terminal_colors = "standard"
+
+[theme.templates]
+enable_builtin_templates = true
+enable_community_templates = true
+builtin_ids = ["gtk", "qt"]
+
+[wallpaper]
+enabled = true
+directory = "/home/jayrup/Pictures/wallpapers"
+fill_mode = "crop"
+transition = ["fade"]
+transition_duration = 600.0
+transition_on_startup = false
+
+[bar]
+order = ["default"]
+
+[bar.default]
+enabled = true
+position = "top"
+layer = "top"
+thickness = 32
+padding = 10
+margin_edge = 6
+margin_ends = 10
+margin_opposite_edge = 0
+radius = 10
+radius_top_left = 10
+radius_top_right = 10
+radius_bottom_left = 10
+radius_bottom_right = 10
+background_opacity = 0.96
+border = "outline_variant"
+border_width = 1.0
+capsule = true
+capsule_border_width = 1.0
+capsule_fill = "surface_container"
+capsule_opacity = 0.92
+capsule_padding = 6.0
+compositor_blur = false
+concave_edge_corners = false
+shadow = false
+reserve_space = true
+widget_spacing = 6
+font_scale = 0.96
+font_weight = 500
+start = ["launcher", "workspaces"]
+center = ["clock"]
+end = [
+  "media",
+  "tray",
+  "notifications",
+  "clipboard",
+  "network",
+  "bluetooth",
+  "volume",
+  "brightness",
+  "battery",
+  "control-center",
+  "session",
+]
+
+[dock]
+enabled = false
+
+[audio]
+enable_sounds = false
+spectrum_frame_rate = 30
+
+[battery]
+warning_threshold = 15
+
+[bluetooth]
+connect_when_enabled = false
+connection_notifications = true
+
+[location]
+address = "London, UK"
+auto_locate = false
+
+[osd]
+enabled = true
+position = "top_center"
+hide_delay_ms = 1200
+background_opacity = 0.96
+border = true
+border_width = 1.0
+
+[notification]
+enable_daemon = true
+position = "top_right"
+width = 360
+background_opacity = 0.96
+border = true
+border_width = 1.0
+group_by_app = true
+show_actions = true
+show_app_name = true
+show_progress_bar = true
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+blur_intensity = 0.35
+tint_intensity = 0.35
+transition = ["fade"]
+transition_duration = 400.0
+
+[control_center]
+sidebar = "compact"
+sidebar_section = "compact"
+show_shortcut_labels = true
+show_session_button = true
+width = 660
+
+[control_center.media]
+show_visualizer = false
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"

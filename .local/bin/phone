@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# phone — Quick KDE Connect helper for your paired phone (works over LAN or Tailscale)
+set -euo pipefail
+
+get_device_id() {
+  kdeconnect-cli -a --id-only 2>/dev/null | head -n1
+}
+
+cmd="${1:-status}"
+shift || true
+
+id="$(get_device_id || true)"
+if [ -z "$id" ] && [ "$cmd" != "refresh" ]; then
+  kdeconnect-cli --refresh >/dev/null 2>&1 || true
+  id="$(get_device_id || true)"
+fi
+
+if [ -z "$id" ] && [ "$cmd" != "status" ] && [ "$cmd" != "refresh" ]; then
+  echo "No reachable KDE Connect device. Check phone Wi-Fi / Tailscale." >&2
+  exit 1
+fi
+
+case "$cmd" in
+  status)
+    kdeconnect-cli -l
+    ;;
+  refresh)
+    kdeconnect-cli --refresh
+    kdeconnect-cli -a
+    ;;
+  ping)
+    kdeconnect-cli -d "$id" --ping-msg "${*:-Ping from archbook}"
+    ;;
+  ring)
+    kdeconnect-cli -d "$id" --ring
+    ;;
+  send)
+    [ $# -ge 1 ] || { echo "Usage: phone send <file...>" >&2; exit 1; }
+    for f in "$@"; do
+      kdeconnect-cli -d "$id" --share "$(realpath "$f")"
+    done
+    ;;
+  url)
+    url="${1:-$(wl-paste --no-newline 2>/dev/null || true)}"
+    [ -n "$url" ] || { echo "Usage: phone url <url>" >&2; exit 1; }
+    kdeconnect-cli -d "$id" --share "$url"
+    ;;
+  clip)
+    text="${*:-$(wl-paste --no-newline 2>/dev/null || true)}"
+    [ -n "$text" ] || { echo "Clipboard empty." >&2; exit 1; }
+    kdeconnect-cli -d "$id" --share-text "$text"
+    ;;
+  *)
+    echo "Usage: phone {status|refresh|ping [msg]|ring|send <files>|url [url]|clip [text]}" >&2
+    exit 1
+    ;;
+esac

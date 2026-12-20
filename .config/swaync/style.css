@@ -1,0 +1,53 @@
+/* Event Horizon OLED Deep-Space — SwayNC */
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 13px;
+}
+
+.notification-row {
+  outline: none;
+  margin: 6px 10px;
+}
+
+.notification {
+  background: rgba(5, 7, 12, 0.95);
+  border: 1px solid rgba(125, 207, 255, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #e6edf7;
+}
+
+.notification.critical {
+  border-color: #f7768e;
+}
+
+.summary {
+  font-weight: 600;
+  color: #e6edf7;
+}
+
+.body {
+  color: #8a9bb8;
+}
+
+.control-center {
+  background: rgba(5, 7, 12, 0.96);
+  border: 1px solid rgba(125, 207, 255, 0.3);
+  border-radius: 12px;
+  color: #e6edf7;
+  padding: 10px;
+}
+
+.widget-title {
+  color: #7dcfff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.widget-title > button {
+  background: #172033;
+  color: #e6edf7;
+  border-radius: 8px;
+  border: 1px solid #23304a;
+  padding: 4px 10px;
+}

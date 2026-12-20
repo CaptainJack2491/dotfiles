@@ -1,32 +1,29 @@
 return {
   {
     "williamboman/mason.nvim",
-    lazy = false,
+    cmd = "Mason",
+    event = { "BufReadPre", "BufNewFile" },
     config = function()
-      require("mason").setup({
-        ensure_installed = {
-          "java",
-          "lua-language-server",
-          "pyright",
-          "go",
-          "rust_analyzer",
-          "codelldb",
-          "debugpy",
-          "clangd",
-        }
-      })
+      require("mason").setup()
     end,
   },
   {
     "williamboman/mason-lspconfig.nvim",
-    lazy = false,
+    event = { "BufReadPre", "BufNewFile" },
     opts = {
       auto_install = true,
+      ensure_installed = {
+        "lua_ls",
+        "pyright",
+        "gopls",
+        "rust_analyzer",
+        "clangd",
+      },
     },
   },
   {
     "neovim/nvim-lspconfig",
-    lazy = false,
+    event = { "BufReadPre", "BufNewFile" },
     config = function()
       local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
@@ -70,7 +67,7 @@ return {
           end
 
           local exists = false
-          for _, client in ipairs(vim.lsp.get_active_clients({ bufnr = event.buf })) do
+          for _, client in ipairs(vim.lsp.get_clients({ bufnr = event.buf })) do
             if client.name == "hyprlang" then
               exists = true
               break

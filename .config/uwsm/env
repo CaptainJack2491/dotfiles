@@ -1,0 +1,27 @@
+# ~/.config/uwsm/env — Exported to Hyprland, portals, and all systemd user services
+export XDG_CURRENT_DESKTOP=Hyprland
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=Hyprland
+
+# Electron & Chromium native Wayland
+export ELECTRON_OZONE_PLATFORM_HINT=wayland
+
+# Qt Wayland + cohesive dark theming
+export QT_QPA_PLATFORM="wayland;xcb"
+export QT_QPA_PLATFORMTHEME=qt6ct
+export QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough
+export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+
+# Intel Meteor Lake hardware video acceleration (iHD)
+export LIBVA_DRIVER_NAME=iHD
+
+# Crisp Bibata-Modern-Ice cursor (24 logical, 38 physical for 1.6x XWayland)
+export HYPRCURSOR_THEME=Bibata-Modern-Ice
+export HYPRCURSOR_SIZE=24
+export XCURSOR_THEME=Bibata-Modern-Ice
+export XCURSOR_SIZE=38
+
+# GTK dark theme consistency
+export GTK_THEME=adw-gtk3-dark
+export TERMINAL=ghostty
+export EDITOR=nvim

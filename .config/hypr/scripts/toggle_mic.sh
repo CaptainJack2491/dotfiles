@@ -1,15 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
 
-# setting mic to toggle
-pactl set-source-mute @DEFAULT_SOURCE@ toggle 
-
-# setting the brightness accordingly
+pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
 DEVICE="platform::micmute"
-
-current_brightness=$(brightnessctl -d "$DEVICE" get)
-
-if [ "$current_brightness" -eq 1 ]; then
-  brightnessctl -d "$DEVICE" set 0
-else
-  brightnessctl -d "$DEVICE" set 1
+if [ -d "/sys/class/leds/$DEVICE" ]; then
+  if pactl get-source-mute @DEFAULT_SOURCE@ | grep -q "yes"; then
+    brightnessctl -d "$DEVICE" set 1 >/dev/null 2>&1 || true
+  else
+    brightnessctl -d "$DEVICE" set 0 >/dev/null 2>&1 || true
+  fi
 fi

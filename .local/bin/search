@@ -93,9 +93,11 @@ search() {
   if [[ $# -eq 0 ]]; then
     # Try to get clipboard content
     local clipboard_content=""
-    if command -v xclip > /dev/null 2>&1; then
+    if command -v wl-paste > /dev/null 2>&1; then
+      clipboard_content=$(wl-paste --no-newline 2>/dev/null)
+    elif command -v xclip > /dev/null 2>&1; then
       clipboard_content=$(xclip -selection clipboard -o 2>/dev/null)
-    elif command -v pbpaste > /dev/null 2>&1; then # Correct for macOS
+    elif command -v pbpaste > /dev/null 2>&1; then
       clipboard_content=$(pbpaste 2>/dev/null)
     fi
 

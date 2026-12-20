@@ -5,9 +5,10 @@
 __pycache__/
 *.py[cod]
 
-# Backups / logs
+# Backups / logs / editor clutter
 *.bak
 *.log
+.luarc.json
 
 # tmux plugins are installed by TPM, not tracked
 .config/tmux/plugins/
@@ -16,22 +17,6 @@ __pycache__/
 .config/qutebrowser/autoconfig.yml
 .config/qutebrowser/qsettings/
 .config/qutebrowser/bookmarks/urls
-
-# ~/.local/bin mixes hand-written scripts with installed tools and
-# machine-specific symlinks. Ignore everything, allowlist the scripts.
-.local/bin/*
-!.local/bin/current_wal
-!.local/bin/dm
-!.local/bin/m_screen
-!.local/bin/mindustry
-!.local/bin/mntserver
-!.local/bin/next_wal
-!.local/bin/notes_git
-!.local/bin/open
-!.local/bin/performance-switch
-!.local/bin/search
-!.local/bin/tms
-!.local/bin/umpv
 
 # machine-specific symlink into a personal (archived) project
 .config/hypr/scripts/main.py

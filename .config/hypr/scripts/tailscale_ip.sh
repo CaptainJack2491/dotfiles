@@ -1,14 +1,18 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Grab Tailscale device info (you need tailscale CLI installed and logged in)
-devices=$(tailscale status --json | jq -r '.Peer[] | "\(.HostName) \(.TailscaleIPs[0])"')
+devices=$(tailscale status --json 2>/dev/null | jq -r '
+  [(.Self | "\(.HostName) (self) \(.TailscaleIPs[0])")] +
+  [.Peer[]? | "\(.HostName) (\(if .Online then "online" else "offline" end)) \(.TailscaleIPs[0])"]
+  | .[]
+')
 
-# Show in wofi menu
-choice=$(echo "$devices" | wofi --dmenu --prompt "Tailscale Devices:")
+[ -z "$devices" ] && { notify-send "Tailscale" "Not connected or no peers found" -t 2000; exit 1; }
 
-# Extract the IP (it's the second field)
-ip=$(echo "$choice" | awk '{print $2}')
+choice=$(printf '%s\n' "$devices" | fuzzel --dmenu --prompt "Tailscale 󰖂 ") || exit 0
+ip=$(awk '{print $NF}' <<< "$choice")
 
-# Copy to clipboard (wl-copy for Wayland)
-[ -n "$ip" ] && echo -n "$ip" | wl-copy
-
+if [ -n "$ip" ]; then
+  printf '%s' "$ip" | wl-copy
+  notify-send "Tailscale" "Copied $ip" -t 2000
+fi

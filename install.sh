@@ -56,12 +56,15 @@ is_meta() {
   return 1
 }
 
-# Derived install "units": whole ~/.config/<dir>, ~/.local/bin, and top-level
-# dotfiles such as ~/.zshrc.
+# Derived install "units":
+#   - ~/.config/<dir-or-file>
+#   - ~/.local/bin/<script> (individual scripts, so third-party binaries stay local)
+#   - top-level dotfiles such as ~/.zshrc
 mapfile -t UNITS < <(
   git -C "$REPO_DIR" ls-files | awk -F/ '
     $1 == ".config" && NF > 1 { print ".config/" $2; next }
-    $1 == ".local"  && NF > 1 { print ".local/"  $2; next }
+    $1 == ".local" && $2 == "bin" && NF > 2 { print ".local/bin/" $3; next }
+    $1 == ".local" && NF > 1 { print ".local/" $2; next }
     $1 ~ /^\./ && NF == 1    { print $1 }
   ' | sort -u
 )

@@ -24,14 +24,14 @@ hl.window_rule({
 -- Basic floating dialogs (title based)
 hl.window_rule({
     name   = "float-dialogs",
-    match  = { title = "^(file_progress|confirm|dialog|download|notification|error|splash|btop|confirmreset|Lxappearance|wofi|zenity|viewnior|Open File|branchdialog)$" },
+    match  = { title = "^(file_progress|confirm|dialog|download|notification|error|splash|btop|confirmreset|Lxappearance|zenity|viewnior|Open File|branchdialog)$" },
     float  = true,
 })
 
--- GTK/Chromium file pickers (portal based, not Nautilus itself)
+-- GTK/Chromium file pickers
 hl.window_rule({
     name   = "float-file-pickers",
-    match  = { class = "^(xdg-desktop-portal-gtk|xdg-desktop-portal-gnome)$" },
+    match  = { class = "^(xdg-desktop-portal-gtk)$" },
     float  = true,
     center = true,
     size   = "900 600",
@@ -45,11 +45,12 @@ hl.window_rule({
     keep_aspect_ratio = true,
 })
 
--- Floating apps (class based)
+-- Floating utility apps
 hl.window_rule({
     name   = "float-apps-class",
-    match  = { class = "^(org.gnome.Nautilus|waypaper|Gvim|pavucontrol|pavucontrol-qt)$" },
+    match  = { class = "^(waypaper|Gvim|pavucontrol|pavucontrol-qt|qt6ct|dev\\.noctalia\\.Noctalia.*)$" },
     float  = true,
+    center = true,
 })
 
 -- Volume control
@@ -58,7 +59,7 @@ hl.window_rule({
     match  = { title = "^(Volume Control)$" },
     float  = true,
     size   = "800 600",
-    move   = "39% 420",
+    center = true,
 })
 
 -- Quick note
@@ -75,7 +76,7 @@ hl.window_rule({
 hl.window_rule({
     name    = "typst-preview-opacity",
     match   = { title = "^(Typst Preview - qutebrowser)$" },
-    opacity = 0.8,
+    opacity = 0.85,
 })
 
 -- Idle inhibitors
@@ -85,10 +86,9 @@ hl.window_rule({
     idle_inhibit = "fullscreen",
 })
 
--- Fullscreen video in a browser should also keep the screen awake
 hl.window_rule({
     name         = "browser-idle-inhibit",
-    match        = { class = "^(chromium|qutebrowser|chrome-.*)$" },
+    match        = { class = "^(chromium|qutebrowser|librewolf|chrome-.*)$" },
     idle_inhibit = "fullscreen",
 })
 
@@ -99,8 +99,6 @@ hl.window_rule({
     workspace = 2,
 })
 
--- Chromium app-mode window for youtube.com (class is per profile, e.g.
--- chrome-www.youtube.com__-Default); keep it on its own workspace.
 hl.window_rule({
     name      = "youtube-ws",
     match     = { class = "^(chrome-www\\.youtube\\.com)" },
@@ -119,7 +117,7 @@ hl.window_rule({
     workspace = "special:hermes",
 })
 
--- Layer rules: same treatment as windows (no blur — dark theme + GPU cost)
+-- Layer rules (OLED-friendly, zero GPU blur waste)
 hl.layer_rule({
     name       = "fuzzel-launcher",
     match      = { namespace = "^(fuzzel)$" },
@@ -127,7 +125,7 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-    name            = "swaync-private",
-    match           = { namespace = "^(swaync.*)$" },
+    name            = "notifications-private",
+    match           = { namespace = "^(swaync.*|noctalia-notifications.*)$" },
     no_screen_share = true,
 })

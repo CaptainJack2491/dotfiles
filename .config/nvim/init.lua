@@ -1,5 +1,5 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     "git",
     "clone",
@@ -10,10 +10,10 @@ if not vim.loop.fs_stat(lazypath) then
   })
 end
 vim.opt.rtp:prepend(lazypath)
-vim.wo.number = true
-vim.wo.signcolumn = "number"
-vim.wo.relativenumber = true
-vim.wo.linebreak = true
+vim.opt.number = true
+vim.opt.signcolumn = "number"
+vim.opt.relativenumber = true
+vim.opt.linebreak = true
 
 vim.opt.mouse = ""
 

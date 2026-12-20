@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# agent-status — Instant zero-polling status snapshot for AI agents, phone, Tailscale & power.
+# Usage: agent-status [--json | --short]
+set -euo pipefail
+
+svc_state() {
+  systemctl --user is-active "$1" 2>/dev/null || echo "inactive"
+}
+
+t3_state=$(svc_state t3code.service)
+hermes_state=$(svc_state hermes-gateway.service)
+opencode_state=$(svc_state opencode-server.service)
+ts_online=$(tailscale status --json 2>/dev/null | jq -r '.BackendState // "Stopped"' 2>/dev/null || echo "Stopped")
+profile=$(cat /sys/firmware/acpi/platform_profile 2>/dev/null || echo "unknown")
+bat_cap=$(cat /sys/class/power_supply/BAT0/capacity 2>/dev/null || echo "?")
+bat_w=$(awk '{printf "%.1f", $1/1000000}' /sys/class/power_supply/BAT0/power_now 2>/dev/null || echo "?")
+
+# Check KDE Connect phone reachability (non-blocking)
+phone_info="offline"
+if command -v kdeconnect-cli >/dev/null 2>&1; then
+  phone_line=$(kdeconnect-cli -a --id-name-only 2>/dev/null | head -n1 || true)
+  [ -n "$phone_line" ] && phone_info="$phone_line"
+fi
+
+case "${1:-}" in
+  --json)
+    jq -n \
+      --arg t3 "$t3_state" \
+      --arg hermes "$hermes_state" \
+      --arg opencode "$opencode_state" \
+      --arg tailscale "$ts_online" \
+      --arg phone "$phone_info" \
+      --arg profile "$profile" \
+      --arg bat_cap "$bat_cap" \
+      --arg bat_w "$bat_w" \
+      '{t3:$t3, hermes:$hermes, opencode:$opencode, tailscale:$tailscale, phone:$phone, profile:$profile, battery:{percent:$bat_cap, watts:$bat_w}}'
+    ;;
+  --short)
+    active=0
+    [ "$t3_state" = "active" ] && active=$((active+1))
+    [ "$hermes_state" = "active" ] && active=$((active+1))
+    [ "$opencode_state" = "active" ] && active=$((active+1))
+    printf "󰚩 %d/3 · %sW · %s" "$active" "$bat_w" "$profile"
+    ;;
+  *)
+    printf "Agents   │ T3: %-8s │ Hermes: %-8s │ OpenCode: %-8s\n" "$t3_state" "$hermes_state" "$opencode_state"
+    printf "Network  │ Tailscale: %-10s │ Phone: %s\n" "$ts_online" "$phone_info"
+    printf "Power    │ Profile: %-11s │ Battery: %s%% (%s W)\n" "$profile" "$bat_cap" "$bat_w"
+    ;;
+esac

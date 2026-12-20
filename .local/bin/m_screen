@@ -1,25 +1,21 @@
-#!/bin/zsh
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Define the filename based on the current timestamp
 timestamp=$(date +%Y%m%d_%H%M%S)
 filename="screenshot_${timestamp}.png"
 device_path="/sdcard/Download/screenshots/${filename}"
-local_path="~/Pictures/phone_screenshots/${filename}"
+local_dir="$HOME/Pictures/phone_screenshots"
+local_path="${local_dir}/${filename}"
 
-# Wait for 2 seconds
+mkdir -p "$local_dir"
 sleep 2
 
-# Take the screenshot
-adb shell screencap "$device_path"
-
-# Pull the screenshot to the local directory
-if [ $? -eq 0 ]; then
+adb shell mkdir -p /sdcard/Download/screenshots
+if adb shell screencap -p "$device_path"; then
   adb pull "$device_path" "$local_path"
-  notify-send "Screenshot saved"
+  notify-send "Phone Screenshot" "Saved to $local_path" -t 2500
   echo "Screenshot saved as: $local_path"
 else
-  echo "Error taking screenshot."
+  notify-send "Phone Screenshot" "ADB screencap failed" -t 2500
+  exit 1
 fi
-
-# Optional: Remove the screenshot from the device after pulling
-# adb shell rm "$device_path"

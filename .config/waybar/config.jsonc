@@ -1,7 +1,7 @@
 // Global 
 {
   "layer": "top",
-  "position": "top",
+  "position": "bottom",
     // "margin": 5,
 
     // If height property would be not present, it'd be calculated dynamically
@@ -11,14 +11,15 @@
     "modules-left": [
       // "custom/launcher",
       "hyprland/workspaces",
-      "custom/media",
+      // "custom/media",
       "hyprland/window",
-      "custom/updates"
+      "custom/updates",
+      "custom/music",
     ],
 
     "modules-center": [
-      "clock",
       "custom/weather",
+      "clock",
       "custom/tailscale",
     ],
 
@@ -39,6 +40,11 @@
     ],
 
     // Modules
+    "custom/music": {
+      "format": "{text}",
+      "return-type": "json",
+      "exec": "waybar-module-music --format '🎵 %artist% | %title%' --marquee --title-width 25 --effect-speed 1000",
+    },
 
     "idle_inhibitor": {
       "format": "{icon} ",
@@ -168,14 +174,14 @@
     },
     "tooltip": true,
     "return-type": "json",
-    "interval": 3,
+    "interval": 20,
   },
 
     "pulseaudio": {
       "scroll-step": 1, // %, can be a float
       "format": "{icon} {volume}%",
       "format-bluetooth": "{volume}% {icon}  {format_source}",
-      "format-bluetooth-muted": " {icon}  {format_source}",
+      "format-bluetooth-muted": "󰂳 {icon}  {format_source}",
       "format-muted": "󰸈",
       "format-icons": {
         "headphone": "󰋋",
@@ -264,7 +270,7 @@
     },
 
     "custom/media": {
-      "format": "{icon} {}",
+      "format": "{icon} {text}",
       "return-type": "json",
       "max-length": 20,
       "format-icons": {

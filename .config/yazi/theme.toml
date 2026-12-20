@@ -1,0 +1,51 @@
+# ~/.config/yazi/theme.toml — Event Horizon OLED Deep-Space
+[mgr]
+cwd = { fg = "#7dcfff", bold = true }
+hovered = { fg = "#05070c", bg = "#7dcfff", bold = true }
+preview_hovered = { underline = true }
+find_keyword = { fg = "#e0af68", italic = true }
+find_position = { fg = "#bb9af7", bg = "reset", italic = true }
+marker_copied = { fg = "#73daca", bg = "#73daca" }
+marker_cut = { fg = "#f7768e", bg = "#f7768e" }
+marker_marked = { fg = "#7dcfff", bg = "#7dcfff" }
+marker_selected = { fg = "#bb9af7", bg = "#bb9af7" }
+tab_active = { fg = "#05070c", bg = "#7dcfff", bold = true }
+tab_inactive = { fg = "#8a9bb8", bg = "#0d121d" }
+border_symbol = "│"
+border_style = { fg = "#23304a" }
+
+[status]
+overall = { fg = "#e6edf7", bg = "#0d121d" }
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "#05070c", bg = "#7dcfff", bold = true }
+normal_alt = { fg = "#7dcfff", bg = "#172033" }
+select_main = { fg = "#05070c", bg = "#bb9af7", bold = true }
+select_alt = { fg = "#bb9af7", bg = "#172033" }
+unset_main = { fg = "#05070c", bg = "#f7768e", bold = true }
+unset_alt = { fg = "#f7768e", bg = "#172033" }
+
+[input]
+border = { fg = "#7dcfff" }
+title = { fg = "#7dcfff" }
+value = { fg = "#e6edf7" }
+selected = { reversed = true }
+
+[confirm]
+border = { fg = "#bb9af7" }
+title = { fg = "#bb9af7" }
+content = { fg = "#e6edf7" }
+btn_yes = { fg = "#05070c", bg = "#73daca", bold = true }
+btn_no = { fg = "#e6edf7", bg = "#172033" }
+
+[filetype]
+rules = [
+  { mime = "image/*", fg = "#73daca" },
+  { mime = "video/*", fg = "#e0af68" },
+  { mime = "audio/*", fg = "#bb9af7" },
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*}", fg = "#f7768e" },
+  { mime = "application/pdf", fg = "#7aa2f7" },
+  { name = "*/", fg = "#7aa2f7", bold = true },
+]

@@ -1,15 +1,21 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-# Check if tmux session "notes" exists, create if not
-# and attach to it
-# if it already exists, 
-if ! tmux has-session -t notes; then
-  tmux new-session -d -s notes
-  tmux send-keys -t notes 'cd ~/vimwiki' Enter
+TERM_CMD="ghostty"
+command -v ghostty >/dev/null 2>&1 || TERM_CMD="kitty"
+
+if ! tmux has-session -t notes 2>/dev/null; then
+  tmux new-session -d -s notes -c "$HOME/vimwiki"
   tmux send-keys -t notes 'nvim' Enter
-  kitty --title=notes -e tmux attach-session -t notes &
-else
-  # Open in special workspace
-  hyprctl dispatch togglespecialworkspace
 fi
 
+# Check if a Hyprland window titled "notes" already exists
+if hyprctl clients -j | jq -e '.[] | select(.title == "notes")' >/dev/null 2>&1; then
+  hyprctl dispatch togglespecialworkspace special
+else
+  if [ "$TERM_CMD" = "ghostty" ]; then
+    ghostty --title=notes -e tmux attach-session -t notes &
+  else
+    kitty --title=notes -e tmux attach-session -t notes &
+  fi
+fi

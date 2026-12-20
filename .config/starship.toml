@@ -1,0 +1,89 @@
+# ~/.config/starship.toml — Event Horizon OLED Deep-Space Prompt
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+command_timeout = 300
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$python\
+$rust\
+$nodejs\
+$golang\
+$cmd_duration\
+$line_break\
+$character"""
+
+palette = "event_horizon"
+
+[palettes.event_horizon]
+void = "#05070c"
+surface = "#0d121d"
+text = "#e6edf7"
+muted = "#8a9bb8"
+cyan = "#7dcfff"
+blue = "#7aa2f7"
+violet = "#bb9af7"
+green = "#73daca"
+gold = "#e0af68"
+red = "#f7768e"
+
+[character]
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold violet)"
+
+[directory]
+style = "bold blue"
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " 󰌾"
+read_only_style = "red"
+
+[git_branch]
+symbol = "󰘬 "
+style = "bold violet"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "cyan"
+format = '([$all_status$ahead_behind]($style) )'
+conflicted = "!"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "*${count}"
+modified = "~${count}"
+staged = "+${count}"
+deleted = "✘${count}"
+
+[cmd_duration]
+min_time = 2000
+style = "gold"
+format = "[$duration]($style) "
+
+[python]
+symbol = " "
+style = "green"
+format = "[$symbol$virtualenv]($style) "
+detect_extensions = []
+detect_files = []
+
+[rust]
+symbol = "󱘗 "
+style = "gold"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = "󰎙 "
+style = "green"
+format = "[$symbol$version]($style) "
+detect_files = ["package.json"]
+
+[golang]
+symbol = " "
+style = "cyan"
+format = "[$symbol$version]($style) "
