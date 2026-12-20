@@ -1,7 +1,7 @@
 -- Keybinds — Unified Noctalia Shell + Ghostty + Cosmic Files + Yazi
 
 -- Launcher / core apps
-hl.bind("SUPER + Return",         hl.dsp.exec_cmd("ghostty"),                                            { description = "Open Ghostty terminal" })
+hl.bind("SUPER + Return",         hl.dsp.exec_cmd("ghostty +new-window"),                                { description = "Open Ghostty terminal (instant via daemon)" })
 hl.bind("SUPER + SHIFT + Return", hl.dsp.exec_cmd("kitty"),                                              { description = "Open Kitty terminal" })
 hl.bind("SUPER + D",              hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"),                 { description = "Open Noctalia launcher" })
 hl.bind("SUPER + A",              hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"),           { description = "Open Control Center" })
