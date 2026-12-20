@@ -47,5 +47,5 @@ rules = [
   { mime = "audio/*", fg = "#bb9af7" },
   { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*}", fg = "#f7768e" },
   { mime = "application/pdf", fg = "#7aa2f7" },
-  { name = "*/", fg = "#7aa2f7", bold = true },
+  { url = "*/", fg = "#7aa2f7", bold = true },
 ]
