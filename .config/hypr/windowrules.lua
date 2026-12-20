@@ -37,6 +37,15 @@ hl.window_rule({
     size   = "900 600",
 })
 
+-- File managers (COSMIC Files + Yazi): float centered
+hl.window_rule({
+    name   = "float-file-managers",
+    match  = { class = "^(com\\.system76\\.CosmicFiles|yazi-float)$" },
+    float  = true,
+    size   = "(monitor_w*0.68) (monitor_h*0.72)",
+    center = true,
+})
+
 -- Picture-in-Picture: float and keep the video's aspect ratio
 hl.window_rule({
     name              = "pip-aspect",

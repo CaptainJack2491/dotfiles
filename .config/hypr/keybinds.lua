@@ -6,7 +6,7 @@ hl.bind("SUPER + D",              hl.dsp.exec_cmd("noctalia msg panel-toggle lau
 hl.bind("SUPER + A",              hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"),           { description = "Open Control Center" })
 hl.bind("SUPER + E",              hl.dsp.exec_cmd("cosmic-files"),                                       { description = "Open COSMIC Files" })
 hl.bind("SUPER + SHIFT + D",      hl.dsp.exec_cmd("cosmic-files ~/uni/dis/docs/final/"),                 { description = "Open documents folder" })
-hl.bind("SUPER + Y",              hl.dsp.exec_cmd("kitty yazi"),                                         { description = "Open Yazi TUI file manager" })
+hl.bind("SUPER + Y",              hl.dsp.exec_cmd("kitty --class yazi-float yazi"),                        { description = "Open Yazi TUI file manager" })
 hl.bind("SUPER + T",              hl.dsp.exec_cmd("kitty tms"),                                          { description = "Open tmux session manager" })
 hl.bind("SUPER + O",              hl.dsp.exec_cmd("qutebrowser"),                                        { description = "Open qutebrowser" })
 hl.bind("SUPER + SHIFT + Y", function()
