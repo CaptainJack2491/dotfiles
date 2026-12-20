@@ -34,7 +34,7 @@ mode = "dark"
 shell_mode = "dark"
 pure_black_dark = true
 source = "wallpaper"
-wallpaper_scheme = "m3-vibrant"
+wallpaper_scheme = "vibrant"
 sync_color_scheme = true
 terminal_colors = "standard"
 
