@@ -117,10 +117,25 @@ hl.window_rule({
     workspace = "special:hermes",
 })
 
--- Layer rules (OLED-friendly, zero GPU blur waste)
+-- Layer rules: frosted glass blur + subtle dim behind Noctalia popups (zero cost when closed)
+hl.layer_rule({
+    name       = "noctalia-popups-glass",
+    match      = { namespace = "^(noctalia-attached-panel|noctalia-floating-panel|noctalia-panel.*|noctalia-launcher.*)$" },
+    blur       = true,
+    dim_around = true,
+})
+
+hl.layer_rule({
+    name         = "noctalia-bar-osd-blur",
+    match        = { namespace = "^(noctalia-bar-.*|noctalia-osd|noctalia-notifications.*)$" },
+    blur         = true,
+    ignore_alpha = 0.15,
+})
+
 hl.layer_rule({
     name       = "fuzzel-launcher",
     match      = { namespace = "^(fuzzel)$" },
+    blur       = true,
     dim_around = true,
 })
 

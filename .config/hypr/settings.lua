@@ -81,16 +81,21 @@ hl.config({
     },
 })
 
--- Decoration (OLED battery-friendly: zero blur, soft smoky drop-shadow for floating depth)
+-- Decoration (OLED-smart: opaque windows skip blur for battery; Noctalia popups get frosted glass blur)
 hl.config({
     decoration = {
         rounding         = 8,
         active_opacity   = 1.0,
-        inactive_opacity = 0.96,
+        inactive_opacity = 1.0,
         dim_inactive     = true,
-        dim_strength     = 0.03,
+        dim_strength     = 0.04,
         blur = {
-            enabled = false,
+            enabled           = true,
+            size              = 6,
+            passes            = 2,
+            new_optimizations = true,
+            xray              = false,
+            vibrancy          = 0.16,
         },
         shadow = {
             enabled        = true,
