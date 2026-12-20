@@ -4,7 +4,9 @@
 set -euo pipefail
 
 svc_state() {
-  systemctl --user is-active "$1" 2>/dev/null || echo "inactive"
+  local s
+  s=$(systemctl --user is-active "$1" 2>/dev/null) || true
+  printf '%s' "${s:-inactive}"
 }
 
 t3_state=$(svc_state t3code.service)
