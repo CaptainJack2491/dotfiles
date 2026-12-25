@@ -48,6 +48,7 @@ GNOME (`gdm`, `gnome-shell`, `mutter`, `nautilus`, `localsearch`, `geoclue`) has
 
 ## 3. Dotfiles & Testing Workflow
 - **Repo deployment (`./install.sh`)**: Symlinks `.config/<entry>`, top-level dotfiles, and **individual** tracked scripts inside `.local/bin/<script>` — never symlink `~/.local/bin` as a whole directory (keeps large third-party binaries like `agy`/`uv`/`claude`/`codex` out of git).
+- **Git remotes**: `origin` = `https://github.com/CaptainJack2491/dotfiles.git`; `meru` = `meru:/home/jayrup/projects/dotfiles.git` (bare repo on the Meru server, managed under `~/projects/*.git`; archbook's SSH key is already authorized on Meru). Push both with `git push origin main && git push meru main`. Meru's cgit (`git.jayrup.me`, port 15800) is read-only; repos are only listed there if symlinked into `~/projects/public/`.
 - **Custom CLI helpers**:
   - `agent-status [--json|--short]`: zero-polling snapshot of T3/Hermes/OpenCode, Tailscale, KDE Connect phone, and power draw.
   - `phone {status|refresh|ping|ring|send|url|clip}`: KDE Connect CLI wrapper.
