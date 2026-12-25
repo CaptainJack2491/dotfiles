@@ -95,3 +95,10 @@ hl.bind("XF86AudioMute",          hl.dsp.exec_cmd("noctalia msg volume-mute"),  
 hl.bind("XF86AudioMicmute",       hl.dsp.exec_cmd("noctalia msg mic-mute"),                              { locked = true, description = "Mute microphone" })
 hl.bind("XF86MonBrightnessDown",  hl.dsp.exec_cmd("noctalia msg brightness-down"),                       { locked = true, repeating = true, description = "Brightness down" })
 hl.bind("XF86MonBrightnessUp",    hl.dsp.exec_cmd("noctalia msg brightness-up"),                         { locked = true, repeating = true, description = "Brightness up" })
+
+-- Hex voice dictation (global shortcuts registered by Hex)
+-- Avoid Alt chords: Hyprland lets Alt through to Electron apps and held modifiers can corrupt Hex's paste chord.
+hl.bind("CTRL + Space",           hl.dsp.global("anomaly.hex:dictation"),                                { description = "Hex: hold or double-tap to dictate" })
+hl.bind("CTRL + SHIFT + Space",   hl.dsp.global("anomaly.hex:terminal-paste"),                           { description = "Hex: dictate into terminal (Ctrl+Shift+V)" })
+hl.bind("F10",                    hl.dsp.global("anomaly.hex:paste-last"),                               { description = "Hex: paste last dictation" })
+hl.bind("F9",                     hl.dsp.global("anomaly.hex:capture"),                                  { description = "Hex: Annotate screen capture" })
